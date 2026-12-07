@@ -549,6 +549,7 @@ JS_EXTERN JSValue JS_GetFunctionProto(JSContext *ctx);
    against a known set of breakpoint locations. */
 /* Flags passed to JSDebugTraceFunc.  Use bitwise-AND to test specific bits. */
 #define JS_DEBUG_TRACE_DEBUGGER_STMT (1 << 0) /* triggered by `debugger;` statement */
+#define JS_DEBUG_TRACE_AFTER_CALL (1 << 1)
 
 typedef int JSDebugTraceFunc(JSContext *ctx,
                              JSAtom filename,
@@ -565,6 +566,11 @@ typedef int JSDebugTraceFunc(JSContext *ctx,
 JS_EXTERN void JS_SetDebugTraceHandler(JSContext *ctx,
                                        JSDebugTraceFunc *cb,
                                        void *opaque);
+
+/* Opt in to successful post-call traces, with the caller active and the result
+    on its operand stack. Locations identify the call instruction. Exceptions do
+    not produce this event. Disabled by default; suspension is not a return. */
+JS_EXTERN void JS_SetDebugTraceAfterCall(JSContext *ctx, bool enabled);
 
 /* Debug API: Get local variables in stack frames */
 typedef struct JSDebugLocalVar {
